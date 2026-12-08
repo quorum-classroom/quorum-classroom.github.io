@@ -316,7 +316,15 @@ hr.hairline {
    Hero
    ============================================================ */
 .hero { padding-top: clamp(56px, 9vw, 110px); overflow: hidden; }
-.hero .container { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+/* THREE grid children now, not two: .hero-copy-full, then .hero-photo
+   and .hero-visual as a pair. Only the first is given an explicit
+   column span (both columns, i.e. its own full-width row) — grid
+   auto-placement then fills the remaining two cells of the NEXT row
+   with the photo and the console in document order, which is exactly
+   the "copy on top, photo+mockup side by side below" layout with no
+   named grid-template-areas needed. */
+.hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 48px); align-items: center; }
+.hero-copy-full { grid-column: 1 / -1; }
 .hero-aurora {
   position: absolute; inset: -20% -10% auto -10%; height: 900px; z-index: -1;
   background: radial-gradient(45% 55% at 25% 20%, color-mix(in srgb, var(--violet) 32%, transparent), transparent 70%),
@@ -335,6 +343,43 @@ hr.hairline {
 
 /* ---- Hero visual: mock live-session console ---- */
 .hero-visual { position: relative; }
+/* A real classroom photo, level with the console mockup below the
+   full-width copy — two tried-and-rejected layouts before this one:
+   shrunk and rotated beside the console (unreadable at that size, the
+   tilt looked like a template cliché) and a full-bleed band under
+   everything (fought the copy for top billing). Side by side as equal-
+   weight evidence is the one that actually reads as intentional. */
+.hero-photo {
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+/* Labels THIS visual's own entry path, so the laptop photo and the
+   phone-flow animation beside it read as two supported paths shown
+   side by side, not as one contradicting the other. Same look as the
+   page's .eyebrow kicker, just scoped to sit above one visual instead
+   of the whole hero. */
+.visual-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 10px clamp(16px, 3vw, 24px) 0;
+}
+.hero-visual .visual-tag { padding: 0 0 10px; }
+.hero-photo img { display: block; width: 100%; height: auto; }
+.hero-photo figcaption {
+  padding: 10px clamp(16px, 3vw, 24px);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
 .console {
   background: linear-gradient(170deg, var(--bg-raised), var(--bg-raised-2));
   border: 1px solid var(--border-strong);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quorum Classroom — Secure classroom assessments. No internet required.</title>
-<meta name="description" content="Quorum is an offline-first classroom assessment platform for universities. Conduct quizzes, take attendance, and review assessment activity — all from the instructor's laptop, without sending student data to the cloud.">
+<meta name="description" content="Quorum is an offline-first classroom assessment platform for universities. Conduct quizzes and autograded programming exercises, take attendance, and review assessment activity — all from the instructor's laptop, without sending student data to the cloud.">
 <link rel="icon" href="assets/favicon-64.png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,6 +16,7 @@
     <a href="#top" class="brand"><img src="assets/quorum-icon-256.png" alt=""> Quorum Classroom</a>
     <nav class="nav-links" id="navLinks">
       <a href="#today">Product</a>
+      <a href="#programming">Programming</a>
       <a href="#integrity">Integrity</a>
       <a href="#security">Security</a>
       <a href="#roadmap">Roadmap</a>
@@ -40,7 +41,7 @@
   <section class="hero">
     <div class="hero-aurora" aria-hidden="true"></div>
     <div class="container">
-      <div class="hero-copy reveal">
+      <div class="hero-copy reveal hero-copy-full">
         <span class="eyebrow">Classroom assessment &middot; attendance &middot; integrity</span>
         <div class="proof-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Refined over multiple semesters &middot; graded 300+ student classes</div>
         <h1>Secure classroom assessments<br><em class="accent">No internet required</em></h1>
@@ -48,7 +49,18 @@
         <p class="lede">Quorum isn&rsquo;t a prototype tested with a handful of users &mdash; it has been used for graded assessments in a 300+ student core university course, refined across multiple real semesters of classroom conditions, not built overnight for a demo.<br><em>No cloud &middot; No internet during class &middot; No GPS tracking &middot; Instructor-controlled data</em></p>
       </div>
 
+      <!-- Photo and the animated mockup side by side, BELOW the full-width
+           copy above — two concrete pieces of evidence (a real room, a
+           real flow) sitting level with each other, neither squeezed to
+           make room for the other. -->
+      <figure class="hero-photo reveal">
+        <span class="visual-tag">Laptop entry &middot; programming exam</span>
+        <img src="img/classroom-laptops.png" alt="A 300+ student lecture hall taking a Quorum programming exam on their own laptops, faces blurred." loading="lazy" width="1445" height="1088">
+        <figcaption>A real Quorum exam &middot; 300+ students, one laptop each, no phone involved</figcaption>
+      </figure>
+
       <div class="hero-visual reveal">
+        <span class="visual-tag">Phone entry &middot; quiz registration</span>
         <div class="console">
           <div class="console-topbar">
             <div class="console-dots"><span></span><span></span><span></span></div>
@@ -154,7 +166,7 @@
         <div class="feature-card card reveal">
           <div class="icon-chip" style="font-size:1.3rem;">👥</div>
           <h3>Verify attendance</h3>
-          <p>Take classroom attendance using rotating QR-based presence verification.</p>
+          <p>Take classroom attendance with rotating, time-boxed presence verification &mdash; by phone QR or straight from a lab laptop.</p>
         </div>
         <div class="feature-card card reveal">
           <div class="icon-chip" style="font-size:1.3rem;">🔎</div>
@@ -162,7 +174,38 @@
           <p>Review tab switching, copy/paste, screenshots and other recorded activity alongside the student&rsquo;s attempt.</p>
         </div>
       </div>
-      <p class="tc-intro reveal" style="margin-top: 1.5em;">More assessment capabilities are currently in development.</p>
+      <p class="tc-intro reveal" style="margin-top: 1.5em;">Quorum now also runs programming exercises, graded automatically&mdash;see below.</p>
+    </div>
+  </section>
+
+  <hr class="hairline">
+
+  <!-- ============== PROGRAMMING EXERCISES ============== -->
+  <section id="programming">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">New</span>
+        <h2>Programming exercises, graded automatically&mdash;not just quizzes.</h2>
+        <p class="lede">Students write and submit real code from the browser; Quorum compiles it, runs it against your test cases, and checks the things a simple output diff can&rsquo;t&mdash;like whether the required functions were actually called, not just whether the final answer happens to match.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card card reveal">
+          <div class="icon-chip" style="font-size:1.3rem;">&#128187;</div>
+          <h3>Write and submit code in the browser</h3>
+          <p>No IDE setup for students&mdash;just a code editor and a Submit button. Every submission is versioned and timestamped.</p>
+        </div>
+        <div class="feature-card card reveal">
+          <div class="icon-chip" style="font-size:1.3rem;">&#129514;</div>
+          <h3>Grading beyond output matching</h3>
+          <p>Checks required and forbidden function calls, flags hardcoded output, and can instrument real thread/process behaviour&mdash;so a submission can&rsquo;t fake the right answer with the wrong approach.</p>
+        </div>
+        <div class="feature-card card reveal">
+          <div class="icon-chip" style="font-size:1.3rem;">&#129518;</div>
+          <h3>Rubrics you build, not ours</h3>
+          <p>Per-question marking schemes&mdash;per-output-line marks, weighted required calls, runtime checks&mdash;authored entirely in the browser, then run exactly as written.</p>
+        </div>
+      </div>
+      <p class="tc-intro reveal" style="margin-top: 1.5em;">Like everything in Quorum, grading runs on the instructor&rsquo;s own laptop. No submission or test result ever leaves the room.</p>
     </div>
   </section>
 
@@ -183,7 +226,7 @@
         <div class="pillar reveal">
           <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7M17.5 14v7"/></svg></div>
           <h3>Designed for supervised classrooms</h3>
-          <p>Rotating QR-based joining helps establish physical presence without GPS tracking.</p>
+          <p>Students join from the device already in front of them &mdash; a rotating QR on their phone, or a short room code typed straight into the lab laptop &mdash; either way, physical presence without GPS tracking.</p>
         </div>
         <div class="pillar reveal">
           <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -224,7 +267,7 @@
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Quorum</h3>
           <ul>
             <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything lives in one database file on the instructor's own laptop. Nothing is sent anywhere, ever.</li>
-            <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>A rotating, time-boxed QR gates joining &mdash; it has to be scanned from inside the room, right at quiz time.</li>
+            <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Joining is gated at the room, right at assessment time &mdash; a rotating QR on a phone, or a short code typed into the lab laptop. Either way, it has to happen from inside the room.</li>
             <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Runs entirely over classroom WiFi. No campus internet, no problem.</li>
             <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Proctoring that doesn't need your location: per-student shuffled options, tab-switch (including Circle to Search overlays), copy, and screenshot detection, and a report built for a human to review.</li>
             <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>No GPS, no IP tracking. Just a roll number and a 6-digit PIN Quorum generates itself and emails ahead of time.</li>
@@ -634,11 +677,11 @@
         </details>
         <details class="faq-item">
           <summary>Can students cheat?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="faq-body">We won't claim it's impossible &mdash; no self-reported signal is unspoofable against a truly determined, technical student. What Quorum does is raise that bar far past a casual attempt: shuffled per-student options defeat "what's the answer to B," a rotating join QR defeats answering from elsewhere, and tab-switch/copy/screenshot detection &mdash; including focus-stealing overlays like Circle to Search that never actually hide the page &mdash; surfaces anything suspicious for the teacher to review and decide on, not an algorithm to silently penalize.</div>
+          <div class="faq-body">We won't claim it's impossible &mdash; no self-reported signal is unspoofable against a truly determined, technical student. What Quorum does is raise that bar far past a casual attempt: shuffled per-student options defeat "what's the answer to B," rotating room-gated joining (QR or a typed laptop code) defeats answering from elsewhere, and tab-switch/copy/screenshot detection &mdash; including focus-stealing overlays like Circle to Search that never actually hide the page &mdash; surfaces anything suspicious for the teacher to review and decide on, not an algorithm to silently penalize.</div>
         </details>
         <details class="faq-item">
-          <summary>What if a student doesn't have a smartphone?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="faq-body">Scanning the rotating QR with a phone (or our iOS app) is what proves physical presence. We're also rolling out a short, typeable code as a laptop-only alternative for labs where phones aren't practical &mdash; ask us where that stands for your rollout.</div>
+          <summary>Does every student need a smartphone?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body">Scanning the rotating QR with a phone (or our iOS app) is one way to prove physical presence &mdash; but it isn't the only one any more. A short, typeable room PIN now lets a student join and submit entirely from a lab laptop, for both quizzes and programming exercises, with no phone involved at all.</div>
         </details>
         <details class="faq-item">
           <summary>Who actually owns the exported data?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -655,8 +698,8 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Roadmap</span>
-        <h2>We&rsquo;re building beyond quizzes.</h2>
-        <p class="lede">Quorum started with a simple question: how can an instructor conduct a reliable, high-integrity assessment in a large classroom&mdash;without depending on the internet or requiring a large team of invigilators? We are now expanding the platform to support more assessment workflows while keeping the same principles.</p>
+        <h2>We started with quizzes. We&rsquo;re not stopping there.</h2>
+        <p class="lede">Quorum started with a simple question: how can an instructor conduct a reliable, high-integrity assessment in a large classroom&mdash;without depending on the internet or requiring a large team of invigilators? Programming exercises are live today; we keep expanding the platform to new assessment workflows while holding to the same principles.</p>
       </div>
       <div class="reveal" style="display:flex;flex-wrap:wrap;gap:0.6em;">
         <span class="proof-badge">Offline-first</span>
